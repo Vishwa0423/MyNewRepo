@@ -1,0 +1,89 @@
+/* ─── Design Tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --surface-0: #f1efe8;
+  --surface-1: #fcfcfb;
+  --surface-2: #ffffff;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border: rgba(11, 11, 11, 0.09);
+  --border-strong: rgba(11, 11, 11, 0.18);
+  --fill-accent: #2a78d6;
+  --bg-accent: #e6f1fb;
+  --text-accent: #185fa5;
+  --border-accent: #b5d4f4;
+  --bg-danger: #fcebeb;
+  --text-danger: #a32d2d;
+  --border-danger: #f09595;
+  --bg-success: #eaf3de;
+  --text-success: #3b6d11;
+  --border-success: #c0dd97;
+  --bg-warning: #faeeda;
+  --text-warning: #854f0b;
+  --border-warning: #fac775;
+  --radius: 8px;
+  --font: system-ui, -apple-system, sans-serif;
+
+  /* Risk colours */
+  --c-critical: #e24b4a;
+  --c-high: #ef9f27;
+  --c-medium: #2a78d6;
+  --c-low: #639922;
+  --c-critical-bg: #fcebeb;
+  --c-critical-text: #a32d2d;
+  --c-high-bg: #faeeda;
+  --c-high-text: #854f0b;
+  --c-medium-bg: #e6f1fb;
+  --c-medium-text: #185fa5;
+  --c-low-bg: #eaf3de;
+  --c-low-text: #3b6d11;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+button { font-family: inherit; cursor: pointer; }
+input, select { font-family: inherit; }
+ul { list-style: none; }
+
+/* ─── Scrollbars ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ─── Toast ──────────────────────────────────────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  max-width: 320px;
+  animation: slideIn 0.2s ease;
+  pointer-events: all;
+}
+.toast.success { border-left: 3px solid var(--c-low); }
+.toast.warning { border-left: 3px solid var(--c-high); }
+.toast.error   { border-left: 3px solid var(--c-critical); }
+.toast.info    { border-left: 3px solid var(--c-medium); }
